@@ -1,18 +1,14 @@
 import {
-  Bot,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
   Gavel,
   PackageCheck,
-  Send,
   ShoppingBag,
   Truck,
   Wrench,
 } from "lucide-react";
-import { useState, type FormEvent } from "react";
-import { useAIChat } from "../contexts/AIChatContext";
 import { useLanguage } from "../contexts/LanguageContext";
 
 interface HomePageProps {
@@ -21,9 +17,7 @@ interface HomePageProps {
 }
 
 export default function HomePage({ onNavigate }: HomePageProps) {
-  const { openChat, sendMessage } = useAIChat();
   const { isArabic, direction, t } = useLanguage();
-  const [aiQuestion, setAiQuestion] = useState("");
 
   const serviceCards = [
     {
@@ -66,17 +60,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     },
   ];
 
-  function submitAIQuestion(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const question = aiQuestion.trim();
-    if (!question) return;
-
-    openChat();
-    void sendMessage(question);
-    setAiQuestion("");
-  }
-
   const Arrow = isArabic ? ChevronLeft : ChevronRight;
 
   return (
@@ -109,72 +92,16 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          {/* النص + نور */}
+          {/* النص */}
           <div
             className={`order-2 text-center lg:order-1 ${
               isArabic ? "lg:text-right" : "lg:text-left"
             }`}
           >
-            <h1 className="hidden lg:block mb-7 text-4xl font-black leading-tight text-[#0F3A2B] md:text-6xl">
+            <h1 className="text-4xl font-black leading-tight text-[#0F3A2B] md:text-6xl">
               {t("نظرتكم من فوق", "Your View From Above")}
             </h1>
 
-            <div className="mx-auto max-w-xl lg:mx-0">
-              <div
-                className={`mb-2.5 ${
-                  isArabic ? "text-right" : "text-left"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0F3A2B] text-white shadow-sm">
-                    <Bot className="h-5 w-5" />
-                  </span>
-
-                  <h2 className="text-xl font-black text-[#0F3A2B] md:text-2xl">
-                    {t("اسأل نور", "Ask Nour")}
-                  </h2>
-                </div>
-              </div>
-
-              <p
-                className={`mb-3.5 text-sm font-medium text-[#4E5A54] ${
-                  isArabic ? "text-right" : "text-left"
-                }`}
-              >
-                {t(
-                  "اكتب أي سؤال أو اذكر ميزانيتك، ونور بترشح لك أفضل منتج.",
-                  "Ask anything or tell Nour your budget, and she'll recommend the best product.",
-                )}
-              </p>
-
-              <form
-                onSubmit={submitAIQuestion}
-                className="flex items-center gap-3 rounded-[24px] border border-[#CCD6D0] bg-[#FFFDF9] p-2.5 shadow-[0_10px_30px_rgba(15,58,43,0.05)] transition focus-within:border-[#0F3A2B]"
-              >
-                <input
-                  value={aiQuestion}
-                  onChange={(event) => setAiQuestion(event.target.value)}
-                  type="text"
-                  placeholder={t(
-                    "اكتب سؤالك لنور... مثال: ايش الدرون اللي تنصحني فيه؟",
-                    "Ask Nour... Example: Which drone do you recommend for me?",
-                  )}
-                  className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-[15px] font-medium text-[#0F3A2B] outline-none placeholder:text-[#8D9893]"
-                />
-
-                <button
-                  type="submit"
-                  disabled={!aiQuestion.trim()}
-                  className="flex h-[52px] w-[52px] flex-shrink-0 items-center justify-center rounded-2xl bg-[#0F3A2B] text-white shadow-sm transition hover:bg-[#174B39] active:scale-95 disabled:opacity-40"
-                  aria-label={t(
-                    "إرسال السؤال إلى نور",
-                    "Send question to Nour",
-                  )}
-                >
-                  <Send className="h-5 w-5" />
-                </button>
-              </form>
-            </div>
           </div>
         </div>
       </section>
