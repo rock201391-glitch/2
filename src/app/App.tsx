@@ -27,7 +27,6 @@ import Rentals, {
 import RentalCheckout from "./pages/RentalCheckout";
 import Footer from "./components/Footer";
 import AdminDashboard from "./pages/AdminDashboard";
-import MergabAI from "./components/ai/MergabAI";
 import { AIChatProvider } from "./contexts/AIChatContext";
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 
@@ -281,7 +280,6 @@ function AppContent() {
         </div>
       )}
 
-      {!isAdmin && <MergabAI />}
     </div>
   );
 }
