@@ -74,9 +74,9 @@ export default function HomePage({ onNavigate, onProductClick }: HomePageProps) 
                 const price = Number(product.price);
                 const old = Number(product.original_price);
                 const discount = product.discount_enabled && old > price && price >= 0;
-                return <button key={product.id} type="button" onClick={()=>onProductClick ? onProductClick(product) : onNavigate('shop')} className="group relative flex w-[calc((100%_-_16px)/2)] min-w-0 shrink-0 snap-start flex-col rounded-[24px] border border-[#E2DAC8] bg-[#FFFDF9] p-3 text-start shadow-sm transition hover:border-[#0F3A2B]/40 sm:w-[calc((100%_-_32px)/3)] lg:w-[calc((100%_-_48px)/4)] sm:p-4">
-                  <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-white">
-                    {product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy" draggable={false} className="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-105"/> : <div className="grid h-full place-items-center"><ShoppingBag className="h-10 w-10 opacity-30"/></div>}
+                return <button key={product.id} type="button" onClick={()=>onProductClick ? onProductClick(product) : onNavigate('shop')} className="group relative flex w-[calc((100%_-_16px)/2)] min-w-0 shrink-0 snap-start flex-col bg-transparent p-0 text-start transition sm:w-[calc((100%_-_32px)/3)] lg:w-[calc((100%_-_48px)/4)]">
+                  <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-2xl bg-transparent">
+                    {product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy" draggable={false} className="h-full w-full object-contain transition duration-300 group-hover:scale-105"/> : <div className="grid h-full place-items-center"><ShoppingBag className="h-10 w-10 opacity-30"/></div>}
                     {discount && <span className="absolute start-2 top-2 rounded-full bg-[#0F3A2B] px-2.5 py-1 text-xs font-bold text-white">-{Math.round((old-price)/old*100)}%</span>}
                   </div>
                   <h3 className="mb-2 line-clamp-2 min-h-[2.5rem] text-sm font-black sm:text-base">{product.name}</h3>
@@ -86,7 +86,7 @@ export default function HomePage({ onNavigate, onProductClick }: HomePageProps) 
               })}
             </div>
           )}
-          <div className="mt-6 flex justify-center"><button type="button" onClick={()=>onNavigate('shop')} className="flex w-full max-w-sm items-center justify-center gap-3 rounded-2xl border-2 border-[#0F3A2B] px-8 py-4 font-black transition hover:bg-[#0F3A2B] hover:text-white">{t('تصفح جميع المنتجات','Browse All Products')}<Arrow className="h-5 w-5"/></button></div>
+          <div className="mt-6 flex justify-center"><button type="button" onClick={()=>onNavigate('shop')} className="flex w-full max-w-sm items-center justify-center gap-3 rounded-2xl bg-[#0F3A2B] px-8 py-5 text-base font-black text-white shadow-md transition hover:bg-[#17533C] sm:text-lg">{t('تصفح جميع المنتجات','Browse All Products')}<Arrow className="h-5 w-5"/></button></div>
         </div>
       </section>
       <section className="px-4 py-12 md:py-16">
@@ -102,12 +102,12 @@ export default function HomePage({ onNavigate, onProductClick }: HomePageProps) 
         </div>
       </section>
       <section className="border-t border-[#EAE3D4] px-4 py-12 md:py-16">
-        <div className="mx-auto max-w-7xl rounded-[32px] border border-[#E2DAC8] bg-[#FFFDF9] px-3 py-8 sm:px-8 sm:py-12">
+        <div className="mx-auto max-w-7xl bg-transparent px-3 py-8 sm:px-8 sm:py-12">
           <h2 className="mb-10 text-center text-2xl font-black md:text-4xl">{t('طلبك في ثلاث خطوات','Your Order in Three Steps')}</h2>
           <div className="relative grid grid-cols-3 gap-2 sm:gap-6">
             <div aria-hidden="true" className="absolute start-[16.67%] end-[16.67%] top-12 border-t-2 border-dashed border-[#C9D7CE]"/>
             {steps.map(({title,icon:Icon},index)=><div key={index} className="relative flex flex-col items-center text-center">
-              <div className="relative grid h-20 w-20 place-items-center rounded-full border-4 border-[#FFFDF9] bg-[#E7EFEB] sm:h-24 sm:w-24"><Icon className="h-8 w-8 sm:h-10 sm:w-10"/><span className="absolute -top-2 end-0 grid h-7 w-7 place-items-center rounded-full bg-[#0F3A2B] text-xs font-black text-white">0{index+1}</span></div>
+              <div className="relative grid h-20 w-20 place-items-center rounded-full border-4 border-[#F5F2EA] bg-[#E7EFEB] sm:h-24 sm:w-24"><Icon className="h-8 w-8 sm:h-10 sm:w-10"/><span className="absolute -top-2 end-0 grid h-7 w-7 place-items-center rounded-full bg-[#0F3A2B] text-xs font-black text-white">0{index+1}</span></div>
               <h3 className="mt-5 text-sm font-black sm:text-xl">{title}</h3>
             </div>)}
           </div>
