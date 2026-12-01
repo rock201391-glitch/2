@@ -1,314 +1,196 @@
 import {
-  ShoppingBag,
-  Menu,
-  X,
-  Home,
-  Box,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
+  CircleCheck,
   Gavel,
+  PackageCheck,
+  ShoppingBag,
+  Truck,
   Wrench,
-  CalendarDays,
-  Languages,
 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useCart } from "../contexts/CartContext";
 import { useLanguage } from "../contexts/LanguageContext";
 
-interface HeaderProps {
+interface HomePageProps {
   onNavigate: (page: string) => void;
-  onCartClick: () => void;
-  currentPage: string;
+  onProductClick?: (product: any) => void;
 }
 
-export default function Header({
-  onNavigate,
-  onCartClick,
-  currentPage,
-}: HeaderProps) {
-  const { items } = useCart();
-  const { language, isArabic, direction, toggleLanguage, t } = useLanguage();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export default function HomePage({ onNavigate }: HomePageProps) {
+  const { isArabic, direction, t } = useLanguage();
 
-  const navItems = [
-    { label: t("الرئيسية", "Home"), id: "home" },
-    { label: t("المتجر", "Shop"), id: "shop" },
-    { label: t("التأجير", "Rentals"), id: "rentals" },
-    { label: t("المزادات", "Auctions"), id: "auctions" },
-    { label: t("الورشة", "Workshop"), id: "workshop" },
-    { label: t("مشترياتي", "My Orders"), id: "my-orders" },
+  const serviceCards = [
+    {
+      title: t("تصفح المتجر", "Browse Shop"),
+      icon: ShoppingBag,
+      page: "shop",
+    },
+    {
+      title: t("تأجير الدرونات", "Drone Rentals"),
+      icon: CalendarDays,
+      page: "rentals",
+    },
+    {
+      title: t("الدخول إلى المزادات", "Enter Auctions"),
+      icon: Gavel,
+      page: "auctions",
+    },
+    {
+      title: t("الدخول إلى الورشة", "Open Workshop"),
+      icon: Wrench,
+      page: "workshop",
+    },
   ];
 
-  const mobilePrimaryNav = [
-    { label: t("الرئيسية", "Home"), id: "home" },
-    { label: t("المتجر", "Shop"), id: "shop" },
-    { label: t("المزادات", "Auctions"), id: "auctions" },
-    { label: t("مشترياتي", "My Orders"), id: "my-orders" },
+  const orderSteps = [
+    {
+      number: "01",
+      title: t("اختر واطلب", "Choose & Order"),
+      icon: ShoppingBag,
+    },
+    {
+      number: "02",
+      title: t("نجهز طلبك", "We Prepare It"),
+      icon: PackageCheck,
+    },
+    {
+      number: "03",
+      title: t("يوصلك بأمان", "Delivered Safely"),
+      icon: Truck,
+    },
   ];
 
-  const cartCount = items.reduce(
-    (sum, item) => sum + (item.quantity || 0),
-    0,
-  );
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [mobileMenuOpen]);
-
-  function navigate(page: string) {
-    onNavigate(page);
-    setMobileMenuOpen(false);
-  }
-
-  const DirectionArrow = isArabic ? ChevronLeft : ChevronRight;
+  const Arrow = isArabic ? ChevronLeft : ChevronRight;
 
   return (
-    <>
-      <header
-        dir={direction}
-        className="sticky top-0 z-40 border-b border-[#FBF7EF] bg-[#F7F4ED]"
-      >
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                data-cart-target="true"
-                aria-label={t("فتح السلة", "Open cart")}
-                onClick={onCartClick}
-                className="group relative rounded-full p-2 transition-all duration-300 hover:scale-110 hover:bg-[#FBF7EF] hover:shadow-md active:scale-95"
-              >
-                <ShoppingBag
-                  className="h-6 w-6 transition-all duration-300 group-hover:scale-110"
-                  style={{ color: "#0F3A2B" }}
-                />
-
-                {cartCount > 0 && (
-                  <span className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#0F3A2B] text-xs font-bold text-white">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleLanguage}
-                aria-label={t("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")}
-                title={t("English", "العربية")}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#D7D0C1] bg-white px-3 text-xs font-black text-[#0F3A2B] shadow-sm transition hover:-translate-y-0.5 hover:border-[#0F3A2B]/40"
-              >
-                <Languages className="h-4 w-4" />
-                <span>{language === "ar" ? "EN" : "AR"}</span>
-              </button>
-            </div>
-
-            <nav className="hidden items-center gap-1 rounded-[22px] border border-[#0F3A2B] bg-[#0F3A2B] p-2 shadow-md md:flex">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => navigate(item.id)}
-                  className={`rounded-2xl px-6 py-3 text-sm font-semibold transition-all duration-300 ${
-                    item.id === currentPage
-                      ? "bg-[#F7F5EF] shadow-md"
-                      : "hover:bg-[#F7F5EF]/20"
-                  }`}
-                  style={{
-                    color:
-                      item.id === currentPage ? "#0F3A2B" : "#F7F5EF",
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-
-            <button type="button" onClick={() => navigate("home")}>
-              <img
-                src="/merqab.png"
-                alt={t("مرقاب", "Mergab")}
-                className="h-20 w-auto object-contain sm:h-24 md:h-28"
-              />
-            </button>
-
-            <button
-              type="button"
-              aria-label={
-                mobileMenuOpen
-                  ? t("إغلاق القائمة", "Close menu")
-                  : t("فتح القائمة", "Open menu")
-              }
-              className="p-2 md:hidden"
-              onClick={() => setMobileMenuOpen((open) => !open)}
+    <div
+      dir={direction}
+      className="min-h-screen bg-[#F5F2EA] text-[#0F3A2B]"
+    >
+      {/* HERO */}
+      <section className="relative w-full overflow-hidden px-4 pb-12 pt-10 md:pb-16 md:pt-16 bg-[#F5F2EA]">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          {/* الفيديو */}
+          <div className="order-1 flex justify-center lg:order-2">
+            <div
+              className="relative h-[300px] w-full max-w-xl overflow-hidden rounded-[34px] border sm:h-[420px] lg:h-[460px]"
+              style={{
+                background:
+                  "linear-gradient(135deg,#FFFDF9 0%,#F5F2EA 50%,#ECE6DA 100%)",
+                borderColor: "#D9D0BE",
+                boxShadow: "0 20px 50px rgba(15,58,43,0.08)",
+              }}
             >
-              {mobileMenuOpen ? (
-                <X className="h-6 w-6" style={{ color: "#0F3A2B" }} />
-              ) : (
-                <Menu className="h-6 w-6" style={{ color: "#0F3A2B" }} />
-              )}
-            </button>
+              <video
+                src="/omani-drone.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
 
-          <nav
-            aria-label={t("التنقل السريع", "Quick navigation")}
-            className="mt-3 grid grid-cols-4 gap-1.5 rounded-[20px] border border-[#DCD6C8] bg-white/80 p-1.5 shadow-sm backdrop-blur md:hidden"
+          {/* النص */}
+          <div
+            className={`order-2 text-center lg:order-1 ${
+              isArabic ? "lg:text-right" : "lg:text-left"
+            }`}
           >
-            {mobilePrimaryNav.map((item) => {
-              const active = item.id === currentPage;
+            <h1 className="text-4xl font-black leading-tight text-[#0F3A2B] md:text-6xl">
+              {t("نظرتكم من فوق", "Your View From Above")}
+            </h1>
+
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-[#F5F2EA] px-4 py-12 md:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl font-black text-[#0F3A2B] md:text-4xl">
+              {t("خدمات مرقاب", "Mergab Services")}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            {serviceCards.map((item) => {
+              const Icon = item.icon;
 
               return (
                 <button
-                  key={item.id}
+                  key={item.page}
                   type="button"
-                  onClick={() => navigate(item.id)}
-                  className={`min-w-0 rounded-[15px] px-1.5 py-2.5 text-[11px] font-black leading-tight transition-all duration-200 sm:text-xs ${
-                    active
-                      ? "bg-[#0F3A2B] text-white shadow-md"
-                      : "text-[#0F3A2B] hover:bg-[#EEF3EF]"
+                  onClick={() => onNavigate(item.page)}
+                  className={`group relative min-h-[170px] overflow-hidden rounded-[24px] border border-[#E2DAC8] bg-[#FAF7F0] p-5 shadow-[0_6px_20px_rgba(15,58,43,0.03)] transition duration-300 hover:-translate-y-1.5 hover:border-[#0F3A2B]/30 hover:shadow-[0_10px_25px_rgba(15,58,43,0.06)] sm:min-h-[190px] sm:p-6 ${
+                    isArabic ? "text-right" : "text-left"
                   }`}
-                  aria-current={active ? "page" : undefined}
                 >
-                  <span className="block truncate">{item.label}</span>
+                  <div className="relative flex h-full flex-col justify-between">
+                    <div>
+                      <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-[16px] bg-[#E7EFEB] text-[#0F3A2B] transition group-hover:bg-[#0F3A2B] group-hover:text-white sm:h-12 sm:w-12">
+                        <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                      </span>
+
+                      <h3 className="text-base font-black text-[#0F3A2B] sm:text-xl">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between rounded-xl bg-[#EFE9DD] px-3.5 py-2.5 text-xs font-bold text-[#0F3A2B] transition group-hover:bg-[#0F3A2B] group-hover:text-white sm:text-sm">
+                      <span>{t("اضغط للدخول", "Tap to open")}</span>
+                      <Arrow className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+                    </div>
+                  </div>
                 </button>
               );
             })}
-          </nav>
-
-          {mobileMenuOpen && (
-            <div className="fixed inset-0 z-[9999] md:hidden">
-              <button
-                type="button"
-                aria-label={t("إغلاق القائمة", "Close menu")}
-                className="absolute inset-0 bg-black/35 backdrop-blur-md"
-                onClick={() => setMobileMenuOpen(false)}
-              />
-
-              <aside
-                className={`absolute top-0 flex h-[100dvh] w-[82%] max-w-[390px] flex-col bg-[#F8F7F2] shadow-2xl ${
-                  isArabic
-                    ? "right-0 border-l border-[#E5E1D8]"
-                    : "left-0 border-r border-[#E5E1D8]"
-                }`}
-                dir={direction}
-              >
-                <div className="flex-shrink-0 border-b border-[#E5E1D8] px-6 pb-6 pt-[max(1.5rem,env(safe-area-inset-top))]">
-                  <div className="mb-2 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm"
-                      aria-label={t("إغلاق", "Close")}
-                    >
-                      <X className="h-6 w-6 text-[#0F3A2B]" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={toggleLanguage}
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-[#D7D0C1] bg-white px-4 text-sm font-black text-[#0F3A2B] shadow-sm"
-                    >
-                      <Languages className="h-4 w-4" />
-                      {language === "ar" ? "English" : "العربية"}
-                    </button>
-                  </div>
-
-                  <div className="text-center">
-                    <img
-                      src="/merqab.png"
-                      alt={t("مرقاب", "Mergab")}
-                      className="mx-auto h-24 w-auto object-contain"
-                    />
-
-                    <p className="mt-1 text-sm tracking-widest text-[#9AA69F]">
-                      {t("متجر الدرونات الاحترافية", "Professional Drone Store")}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
-                  <h3
-                    className={`mb-5 text-xl font-bold text-[#0F3A2B] ${
-                      isArabic ? "text-right" : "text-left"
-                    }`}
-                  >
-                    {t("التنقل", "Navigation")}
-                  </h3>
-
-                  <nav className="flex flex-col gap-3">
-                    {navItems.map((item) => {
-                      const Icon =
-                        item.id === "home"
-                          ? Home
-                          : item.id === "shop"
-                            ? Box
-                            : item.id === "rentals"
-                              ? CalendarDays
-                              : item.id === "auctions"
-                                ? Gavel
-                                : item.id === "workshop"
-                                  ? Wrench
-                                  : ShoppingBag;
-
-                      const active = item.id === currentPage;
-
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => navigate(item.id)}
-                          className={`flex w-full items-center justify-between rounded-[26px] px-5 py-4 text-xl font-bold transition-all ${
-                            active ? "shadow-lg" : ""
-                          }`}
-                          style={{
-                            backgroundColor: active
-                              ? "#0F3A2B"
-                              : "transparent",
-                            color: active ? "#F8F7F2" : "#0F3A2B",
-                          }}
-                        >
-                          {isArabic ? (
-                            <>
-                              <DirectionArrow className="h-5 w-5 flex-shrink-0" />
-                              <span className="mx-3 flex-1 text-center">
-                                {item.label}
-                              </span>
-                              <Icon className="h-6 w-6 flex-shrink-0" />
-                            </>
-                          ) : (
-                            <>
-                              <Icon className="h-6 w-6 flex-shrink-0" />
-                              <span className="mx-3 flex-1 text-center">
-                                {item.label}
-                              </span>
-                              <DirectionArrow className="h-5 w-5 flex-shrink-0" />
-                            </>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </nav>
-                </div>
-
-                <div
-                  className="flex-shrink-0 border-t border-[#E5E1D8] bg-[#F8F7F2] px-6 py-4 text-center text-xs font-bold tracking-[0.22em] text-[#B6BDB4]"
-                  style={{
-                    paddingBottom:
-                      "max(1rem, env(safe-area-inset-bottom))",
-                  }}
-                >
-                  © MERGAB STORE 2026
-                </div>
-              </aside>
-            </div>
-          )}
+          </div>
         </div>
-      </header>
-    </>
+      </section>
+
+      {/* THREE STEPS */}
+      <section className="bg-[#F5F2EA] px-4 py-12 md:py-20 border-t border-[#EAE3D4]">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center">
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E2DAC8] bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-bold text-[#0F3A2B] shadow-sm">
+              <CircleCheck className="h-3.5 w-3.5 text-[#0F3A2B]" />
+              {t("تجربة طلب سهلة", "Easy Ordering")}
+            </span>
+
+            <h2 className="text-2xl font-black text-[#0F3A2B] md:text-4xl">
+              {t("ثلاث خطوات بسيطة", "Three Simple Steps")}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            {orderSteps.map((step) => {
+              const Icon = step.icon;
+
+              return (
+                <div
+                  key={step.number}
+                  className="relative overflow-hidden rounded-[24px] border border-[#E2DAC8] bg-[#FAF7F0] p-6 text-center shadow-[0_6px_20px_rgba(15,58,43,0.03)] sm:p-8"
+                >
+                  <div className="relative mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#E7EFEB] text-[#0F3A2B] shadow-sm">
+                    <Icon className="h-6 w-6" />
+                  </div>
+
+                  <span className="mb-2 inline-block text-[11px] font-black tracking-[0.15em] text-[#346650]">
+                    {t("الخطوة", "STEP")} {step.number}
+                  </span>
+
+                  <h3 className="text-lg font-black text-[#0F3A2B] sm:text-xl">
+                    {step.title}
+                  </h3>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
